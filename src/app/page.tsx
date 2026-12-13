@@ -22,7 +22,7 @@ const downloadProjectZip = () => {
 const profile = {
   name: 'Pragatheesh',
   title: 'Azure Data & AI Engineer',
-  email: 'pragatheshpragathesh@gmail.com',
+  email: 'pragatheesh.r9@gmail.com',
   phone: '7598914366',
   location: 'Bengaluru, Karnataka, India',
   linkedin: 'https://www.linkedin.com/in/pragathees-r',
@@ -1745,7 +1745,7 @@ export default function App() {
                       <div className="flex items-center justify-between">
                         <span className="text-outline uppercase text-[10px]">EMAIL ADDRESS:</span>
                         <span className="text-on-surface font-semibold selection:bg-secondary-container">
-                          pragatheshpragathesh@gmail.com
+                          {profile.email}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
