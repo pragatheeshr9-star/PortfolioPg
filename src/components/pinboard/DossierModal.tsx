@@ -185,7 +185,7 @@ export const DossierModal: React.FC<DossierModalProps> = ({
               </span>
               <span>{copiedSpec ? 'Citation Copied ✓' : 'Copy Archival Citation'}</span>
             </button>
-            {['groundtruth', 'steadyagent', 'tokensense', 'smallwins'].includes(item.id) && onLaunchDemo && (
+            {['idp-platform', 'groundtruth', 'steadyagent', 'tokensense', 'smallwins'].includes(item.id) && onLaunchDemo && (
               <button type="button" onClick={() => onLaunchDemo(item)} className="h-9 px-3.5 bg-secondary text-on-secondary rounded font-label-sm text-label-sm uppercase tracking-wider flex items-center gap-1.5 transition-all">
                 <span className="material-symbols-outlined text-[15px]">play_arrow</span><span>Try Demo</span>
               </button>

@@ -57,13 +57,6 @@ const FILTER_BUTTONS: { cat: SectionCategory; label: string; cursor: string }[] 
   { cat: 'contact', label: '06 Dispatch', cursor: '06' },
 ];
 
-const FEATURED_PROJECTS = [
-  { id: 'groundtruth', figure: '4A', label: 'DOCUMENTATION Q&A', status: 'LOCAL DEMO', accent: 'pin-violet', tags: ['Cited answers', 'Can abstain', '5 fixture pages'], description: 'Ask a question about documentation and get a cited answer, or see when the available sources are not enough.' },
-  { id: 'steadyagent', figure: '4B', label: 'SAFE TASK RUNNER', status: 'LOCAL DEMO', accent: 'pin-brass', tags: ['Calculator', 'Notes search', 'Action trace'], description: 'Try a calculation or search. The demo shows which approved tool ran and what it returned.' },
-  { id: 'tokensense', figure: '4C', label: 'MODEL GATEWAY', status: 'LOCAL DEMO', accent: 'pin-red', tags: ['No key needed', 'Cache status', 'Usage details'], description: 'Send a test prompt through a local gateway and inspect its route, cache status, and token usage.' },
-  { id: 'smallwins', figure: '4D', label: 'MODEL COMPARISON', status: 'LOCAL DEMO', accent: 'pin-obsidian', tags: ['3 sample questions', 'Accuracy + speed', 'Run summary'], description: 'Run the same sample questions against a simple baseline and review its accuracy, speed, and cost.' },
-] as const;
-
 const isProjectPrototypeId = (id: string): id is ProjectPrototypeId =>
   id === 'groundtruth' || id === 'steadyagent' || id === 'tokensense' || id === 'smallwins';
 
@@ -73,54 +66,6 @@ type UploadedProject = {
   previewUrl: string;
   fileName: string;
 };
-
-function ProjectPreview({ projectId }: { projectId: ProjectPrototypeId }) {
-  if (projectId === 'groundtruth') {
-    return (
-      <div className="aspect-[16/10] rounded-lg border border-[#cad9ce] bg-[#edf3ee] p-3 text-[#243c30] sm:p-4">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider"><span>Question</span><span className="text-emerald-800">Evidence linked</span></div>
-        <p className="mt-2 text-sm font-medium">What does len return?</p>
-        <div className="mt-4 border-l-2 border-emerald-700 pl-3">
-          <p className="text-xs leading-relaxed">Returns the length of an object.</p>
-          <p className="mt-2 font-mono text-[9px] text-emerald-900">SOURCE // len · PYTHON DOCS</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (projectId === 'steadyagent') {
-    return (
-      <div className="aspect-[16/10] rounded-lg border border-[#e3d7bc] bg-[#f5f0e5] p-3 text-[#473a25] sm:p-4">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider"><span>Task trace</span><span className="text-emerald-800">Complete</span></div>
-        <div className="mt-4 grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded border border-[#dfd2b4] bg-white/75 p-3">
-          <span className="font-mono text-xs text-[#9a6b1e]">01</span><span className="text-sm font-medium">Calculate invoice total</span><span className="font-mono text-xs">59.85</span>
-        </div>
-        <p className="mt-3 font-mono text-[9px] text-[#746547]">ALLOWLISTED TOOL · 1 STEP · 1 ATTEMPT</p>
-      </div>
-    );
-  }
-
-  if (projectId === 'tokensense') {
-    return (
-      <div className="aspect-[16/10] rounded-lg border border-[#36534a] bg-[#1e302b] p-3 text-[#e4f2e9] sm:p-4">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider"><span>Request route</span><span className="text-[#a7d8b8]">Local mode</span></div>
-        <p className="mt-3 rounded bg-white/10 p-2.5 text-xs">Explain what makes an answer grounded.</p>
-        <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-[9px] uppercase text-[#bfdbca]"><span>Budget check</span><span>→</span><span>Model route</span><span>→</span><span>Response</span></div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="aspect-[16/10] rounded-lg border border-[#e1cdbd] bg-[#f5ece5] p-3 text-[#49352b] sm:p-4">
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider"><span>Sample benchmark</span><span className="text-[#8a472c]">3 cases</span></div>
-      <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-        <div className="rounded border border-[#e1cdbd] bg-white/75 p-2"><span className="block font-mono text-[9px] uppercase">Exact</span><span className="mt-1 block text-lg font-semibold">100%</span></div>
-        <div className="rounded border border-[#e1cdbd] bg-white/75 p-2"><span className="block font-mono text-[9px] uppercase">F1</span><span className="mt-1 block text-lg font-semibold">100%</span></div>
-        <div className="rounded border border-[#e1cdbd] bg-white/75 p-2"><span className="block font-mono text-[9px] uppercase">Cost</span><span className="mt-1 block text-lg font-semibold">$0</span></div>
-      </div>
-    </div>
-  );
-}
 
 export default function App() {
   const [activeFilter, setActiveFilter] = useState<SectionCategory>('all');
@@ -901,7 +846,7 @@ export default function App() {
                 </div>
                 <div className="flex items-center gap-3">
                     <span className="hidden sm:inline font-label-sm text-label-sm text-outline uppercase font-mono tracking-wider">
-                    4 LIVE PROTOTYPES
+                    HIGHEST PRIORITY // PROJECT 01
                   </span>
                   <input
                     ref={projectUploadRef}
@@ -926,342 +871,156 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-                {FEATURED_PROJECTS.map((project) => {
-                  const item = DOSSIER_ITEMS[project.id];
-                  return (
-                    <button
-                      key={project.id}
-                      type="button"
-                      onClick={() => openProjectPrototype(project.id)}
-                      className="pin-item relative group w-full text-left transition-all duration-300 hover:-translate-y-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
-                      data-cursor="OPEN"
-                      aria-label={`Open ${item.title} interactive scenario`}
-                    >
-                      <div className={`pushpin-3d ${project.accent} -top-3 left-8`}></div>
-                      <div className="washi-tape -top-2 right-8 w-24 h-5 rotate-3"></div>
-                      <div className="deckled-card p-space-sm pb-space-md rounded-xl flex flex-col gap-space-sm">
-                        <ProjectPreview projectId={project.id} />
-                        <div className="flex flex-col gap-1">
+                {/* PROJECT 1: INTELLIGENT DOCUMENT PROCESSING PLATFORM */}
+                <article
+                  onClick={() => openDossier('idp-platform')}
+                  className="pin-item relative group md:col-span-2 lg:col-span-3 transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+                  data-cursor="OPEN"
+                >
+                  <div className="pushpin-3d pin-violet -top-3 left-8"></div>
+                  <div className="washi-tape -top-2 right-8 w-28 h-5 rotate-2"></div>
+                  <div className="deckled-card p-space-md rounded-xl flex flex-col gap-space-md">
+                    <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1.8fr] gap-space-md items-stretch">
+                      {/* Visual Pipeline Preview */}
+                      <div className="rounded-lg border border-[#36534a]/30 bg-[#1f193a] p-5 text-white flex flex-col justify-between relative overflow-hidden">
+                        <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_20%,#a78bfa,transparent_35%),radial-gradient(circle_at_85%_80%,#38bdf8,transparent_35%)]"></div>
+                        <div className="relative flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
+                          <span className="text-violet-200">PROJECT 01 // IDP</span>
+                          <span className="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-300/40 text-amber-200 font-bold">
+                            HIGHEST PRIORITY
+                          </span>
+                        </div>
+                        <div className="relative my-6 flex flex-col gap-3">
+                          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase">
+                            <span className="px-2.5 py-1 rounded bg-white/10 border border-white/15">OCR</span>
+                            <span>→</span>
+                            <span className="px-2.5 py-1 rounded bg-white/10 border border-white/15">LLMs</span>
+                            <span>→</span>
+                            <span className="px-2.5 py-1 rounded bg-white/10 border border-white/15">Structured Outputs</span>
+                            <span>→</span>
+                            <span className="px-2.5 py-1 rounded bg-violet-400/25 border border-violet-300/40 text-violet-100">
+                              Human-in-the-Loop
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-2 gap-2 pt-2 font-mono text-[10px]">
+                            <div className="rounded bg-white/10 p-2.5 border border-white/10">
+                              <span className="block text-white/60 text-[9px]">ACCURACY</span>
+                              <span className="font-semibold text-emerald-200">Field-Level Validated</span>
+                            </div>
+                            <div className="rounded bg-white/10 p-2.5 border border-white/10">
+                              <span className="block text-white/60 text-[9px]">PROCESSING TIME</span>
+                              <span className="font-semibold text-sky-200">Automated Pipeline</span>
+                            </div>
+                            <div className="rounded bg-white/10 p-2.5 border border-white/10">
+                              <span className="block text-white/60 text-[9px]">COST PER DOCUMENT</span>
+                              <span className="font-semibold text-amber-200">Tracked Per Run</span>
+                            </div>
+                            <div className="rounded bg-white/10 p-2.5 border border-white/10">
+                              <span className="block text-white/60 text-[9px]">EXCEPTION RATE</span>
+                              <span className="font-semibold text-violet-200">HITL Review Queue</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="relative font-mono text-[9px] text-white/70 uppercase tracking-wider">
+                          EXTRACTION · VALIDATION · REVIEW
+                        </div>
+                      </div>
+
+                      {/* Project Specification */}
+                      <div className="flex flex-col justify-between gap-space-sm">
+                        <div className="flex flex-col gap-2">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-label-sm text-label-sm text-outline uppercase font-mono tracking-wider">{project.label}</span>
-                            <span className="font-mono text-[10px] text-secondary font-bold">{project.status}</span>
+                            <span className="font-label-sm text-label-sm text-outline uppercase font-mono tracking-wider">
+                              PROJECT 1 // FLAGSHIP SYSTEM
+                            </span>
+                            <span className="font-mono text-[11px] text-secondary font-bold uppercase">
+                              HIGHEST PRIORITY
+                            </span>
                           </div>
-                          <h3 className="font-headline-sm text-headline-sm text-on-surface">{item.title}</h3>
-                          <p className="font-body-sm text-on-surface-variant">{project.description}</p>
+                          <h3 className="font-headline-md text-headline-md text-on-surface">
+                            Intelligent Document Processing Platform
+                          </h3>
                         </div>
-                        <div className="flex flex-wrap gap-1.5 px-1 font-mono text-[10px]">{project.tags.map((tag) => <span key={tag} className="px-2 py-0.5 bg-surface-container-high text-on-surface-variant rounded">{tag}</span>)}</div>
-                        <div className="flex items-center justify-between px-1 pt-3 border-t border-surface-container">
-                          <span className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary uppercase tracking-widest font-semibold"><span className="material-symbols-outlined text-[15px]">play_arrow</span>Open scenario</span>
-                          <span className="font-mono text-label-sm text-outline">FIG. {project.figure}</span>
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
 
-                {/* BLUEPRINT 00: CITATION-FIRST DOCS ASSISTANT */}
-                <div
-                  onClick={() => openDossier('blueprint-00')}
-                  className="pin-item relative group transition-all duration-300 hover:-translate-y-2 hover:rotate-1 cursor-pointer"
-                  data-cursor="INSPECT"
-                >
-                  <div className="pushpin-3d pin-violet -top-3 left-8"></div>
-                  <div className="washi-tape -top-2 right-5 w-24 h-5 rotate-3"></div>
-                  <div className="deckled-card p-space-sm pb-space-md rounded-xl rotate-[0.4deg] flex flex-col gap-space-sm">
-                    <div className="relative w-full aspect-[16/10] overflow-hidden rounded bg-[#25213d] border border-surface-container-high p-4 text-white">
-                      <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_75%_20%,#b8a6ff,transparent_35%),linear-gradient(135deg,#2f2a50,#171525)]"></div>
-                      <div className="relative h-full flex flex-col justify-between">
-                        <div className="flex items-center justify-between font-mono text-[10px] tracking-widest">
-                          <span>DOCS // VERIFIED</span>
-                          <span className="text-violet-200">PILOT 0→1</span>
-                        </div>
-                        <div className="space-y-2">
-                          <div className="h-2 w-4/5 rounded bg-white/90"></div>
-                          <div className="h-2 w-3/5 rounded bg-white/55"></div>
-                          <div className="flex gap-2 pt-2">
-                            <span className="rounded bg-violet-300/25 px-2 py-1 font-mono text-[9px] text-violet-100">[1] Source</span>
-                            <span className="rounded bg-white/15 px-2 py-1 font-mono text-[9px]">Abstain safe</span>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div className="p-3 rounded-lg bg-surface-container-low border border-surface-container-high">
+                            <span className="block font-mono text-[10px] uppercase tracking-wider text-secondary font-bold">
+                              Problem
+                            </span>
+                            <p className="mt-1 font-body-sm text-on-surface">
+                              Manual document processing.
+                            </p>
+                          </div>
+                          <div className="p-3 rounded-lg bg-surface-container-low border border-surface-container-high">
+                            <span className="block font-mono text-[10px] uppercase tracking-wider text-secondary font-bold">
+                              Product
+                            </span>
+                            <p className="mt-1 font-body-sm text-on-surface">
+                              AI-powered extraction, validation and review.
+                            </p>
+                          </div>
+                          <div className="p-3 rounded-lg bg-surface-container-low border border-surface-container-high">
+                            <span className="block font-mono text-[10px] uppercase tracking-wider text-secondary font-bold">
+                              Technical Depth
+                            </span>
+                            <p className="mt-1 font-body-sm text-on-surface">
+                              OCR, LLMs, structured outputs, human-in-the-loop.
+                            </p>
+                          </div>
+                          <div className="p-3 rounded-lg bg-surface-container-low border border-surface-container-high">
+                            <span className="block font-mono text-[10px] uppercase tracking-wider text-secondary font-bold">
+                              Product Metrics
+                            </span>
+                            <p className="mt-1 font-body-sm text-on-surface">
+                              Accuracy, processing time, cost per document, exception rate.
+                            </p>
                           </div>
                         </div>
+
+                        <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                          {['OCR', 'LLMs', 'Structured Outputs', 'Human-in-the-Loop', 'Validation'].map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-2.5 py-0.5 bg-surface-container-high text-on-surface-variant rounded"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-surface-container">
+                          <div className="flex flex-wrap items-center gap-3">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                openDossier('idp-platform');
+                              }}
+                              className="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-primary hover:text-secondary uppercase tracking-widest font-semibold"
+                              data-cursor="SPECS"
+                            >
+                              Inspect Project Brief
+                              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setIsPdfProjectOpen(true);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-secondary text-on-secondary hover:bg-secondary/85 font-label-sm text-label-sm uppercase tracking-wider font-semibold transition-all"
+                              data-cursor="DEMO"
+                            >
+                              <span className="material-symbols-outlined text-[15px]">play_arrow</span>
+                              Open Interactive OCR Demo
+                            </button>
+                          </div>
+                          <span className="font-mono text-label-sm text-outline">FIG. 4A</span>
+                        </div>
                       </div>
-                    </div>
-                    <div className="flex flex-col gap-1 px-1">
-                      <div className="flex items-center justify-between">
-                        <span className="font-label-sm text-label-sm text-outline uppercase font-mono tracking-wider">
-                          BLUEPRINT // 00
-                        </span>
-                        <span className="font-mono text-label-sm text-secondary font-bold">PILOT PLANNED</span>
-                      </div>
-                      <h3 className="font-headline-sm text-headline-sm text-on-surface">AskDocs</h3>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant">
-                        An evidence-first AI feature for technical documentation: verifiable citations,
-                        explicit abstention, and a real-user pilot designed around measurable quality.
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 px-1 font-mono text-[10px]">
-                      <span className="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed rounded font-medium">RAG Evaluation</span>
-                      <span className="px-2 py-0.5 bg-surface-container text-on-surface rounded font-medium">Pilot Research</span>
-                      <span className="px-2 py-0.5 bg-surface-container-high text-on-surface-variant rounded">No user data yet</span>
-                    </div>
-                    <div className="flex items-center justify-between px-1 pt-2 border-t border-surface-container">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openDossier('blueprint-00');
-                        }}
-                        className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-secondary uppercase tracking-widest font-semibold"
-                        data-cursor="SPECS"
-                      >
-                        Inspect Product Brief <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-                      </button>
-                      <span className="font-mono text-label-sm text-outline">FIG. 4A</span>
                     </div>
                   </div>
-                </div>
-
-                {false && (
-                  <>
-                {/* Legacy project cards hidden at the portfolio owner's request. */}
-                {/* BLUEPRINT 01: NEXUSSTREAM */}
-                <div
-                  onClick={() => openDossier('blueprint-01')}
-                  className="pin-item relative group transition-all duration-300 hover:-translate-y-2 hover:rotate-1 cursor-pointer"
-                  data-cursor="INSPECT"
-                >
-                  {/* 3D Pushpin */}
-                  <div className="pushpin-3d pin-red -top-3 left-6"></div>
-                  {/* Tape Corner */}
-                  <div className="washi-tape -top-2 right-4 w-20 h-5 -rotate-6"></div>
-                  <div className="deckled-card p-space-sm pb-space-md rounded-xl rotate-[-0.5deg] flex flex-col gap-space-sm">
-                    <div className="relative w-full aspect-[16/10] overflow-hidden rounded bg-primary border border-surface-container-high">
-                      <img
-                        alt="Distributed Real-Time Stream Processing and LLM Inference Engine architecture diagram"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        src="/images/doc-pipeline.svg"
-                      />
-                      <div className="absolute top-2 right-2 px-2 py-0.5 bg-primary/90 text-on-primary font-mono text-[10px] rounded uppercase tracking-wider backdrop-blur border border-white/20">
-                        TOPOLOGY SPEC
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-1 px-1">
-                      <div className="flex items-center justify-between">
-                        <span className="font-label-sm text-label-sm text-outline uppercase font-mono tracking-wider">
-                          BLUEPRINT // 01
-                        </span>
-                        <span className="font-mono text-label-sm text-secondary font-bold">
-                          p99 &lt; 38ms
-                        </span>
-                      </div>
-                      <h3 className="font-headline-sm text-headline-sm text-on-surface">
-                        NexusStream: Stateful LLM Serving Mesh
-                      </h3>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant">
-                        Hybrid distributed event loop unifying Apache Flink stateful aggregations
-                        with dynamic vLLM tensor-parallel worker nodes. Sub-50ms token latency under
-                        10 GB/s continuous ingress.
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 px-1 font-mono text-[10px]">
-                      <span className="px-2 py-0.5 bg-surface-container text-on-surface rounded font-medium">
-                        10 GB/s Stream
-                      </span>
-                      <span className="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed rounded font-medium">
-                        vLLM + Flink
-                      </span>
-                      <span className="px-2 py-0.5 bg-surface-container-high text-on-surface-variant rounded">
-                        Milvus Index
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between px-1 pt-2 border-t border-surface-container">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openDossier('blueprint-01');
-                        }}
-                        className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-secondary uppercase tracking-widest font-semibold"
-                        data-cursor="SPECS"
-                      >
-                        Inspect Architecture{' '}
-                        <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-                      </button>
-                      <span className="font-mono text-label-sm text-outline">FIG. 4A</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* BLUEPRINT 02: AGENTFLOW */}
-                <div
-                  onClick={() => openDossier('blueprint-02')}
-                  className="pin-item relative group transition-all duration-300 hover:-translate-y-2 hover:rotate-1 cursor-pointer"
-                  data-cursor="INSPECT"
-                >
-                  {/* 3D Pushpin */}
-                  <div className="pushpin-3d pin-violet -top-3 left-8"></div>
-                  <div className="washi-tape -top-2.5 right-6 w-24 h-5 rotate-3"></div>
-                  <div className="deckled-card p-space-sm pb-space-md rounded-xl rotate-[0.6deg] flex flex-col gap-space-sm">
-                    <div className="relative w-full aspect-[16/10] overflow-hidden rounded bg-primary border border-surface-container-high">
-                      <img
-                        alt="AgentFlow multi-agent orchestration reasoning chains and telemetry evaluation suite"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        src="/images/rag-system.svg"
-                      />
-                      <div className="absolute bottom-2 left-2 px-2 py-0.5 bg-surface-container-lowest/90 text-on-surface font-mono text-[10px] rounded uppercase tracking-wider backdrop-blur border border-surface-container-high">
-                        AGENT TELEMETRY LAB
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-1 px-1">
-                      <div className="flex items-center justify-between">
-                        <span className="font-label-sm text-label-sm text-outline uppercase font-mono tracking-wider">
-                          BLUEPRINT // 02
-                        </span>
-                        <span className="font-mono text-label-sm text-secondary font-bold">
-                          8,450 tok/s
-                        </span>
-                      </div>
-                      <h3 className="font-headline-sm text-headline-sm text-on-surface">
-                        AgentFlow: High-Yield Chain Telemetry
-                      </h3>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant">
-                        Full-lifecycle autonomous agent evaluator tracking step-level reasoning
-                        DAGs, automated guardrail verification, and cost-per-call telemetry in
-                        real-time.
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 px-1 font-mono text-[10px]">
-                      <span className="px-2 py-0.5 bg-surface-container text-on-surface rounded font-medium">
-                        99.8% Guardrails
-                      </span>
-                      <span className="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed rounded font-medium">
-                        $4.51/hr Compute
-                      </span>
-                      <span className="px-2 py-0.5 bg-surface-container-high text-on-surface-variant rounded">
-                        DAG Visualizer
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between px-1 pt-2 border-t border-surface-container">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openDossier('blueprint-02');
-                        }}
-                        className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-secondary uppercase tracking-widest font-semibold"
-                        data-cursor="SPECS"
-                      >
-                        Inspect Reasoning Protocol{' '}
-                        <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-                      </button>
-                      <span className="font-mono text-label-sm text-outline">FIG. 4B</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* BLUEPRINT 03: OMNILAKE */}
-                <div
-                  onClick={() => openDossier('blueprint-03')}
-                  className="pin-item relative group transition-all duration-300 hover:-translate-y-2 hover:rotate-1 cursor-pointer"
-                  data-cursor="INSPECT"
-                >
-                  {/* 3D Pushpin */}
-                  <div className="pushpin-3d pin-brass -top-3 right-8"></div>
-                  <div className="washi-tape -top-3 left-4 w-24 h-5 -rotate-3"></div>
-                  <div className="deckled-card p-space-sm pb-space-md rounded-xl rotate-[-0.8deg] flex flex-col gap-space-sm">
-                    <div className="relative w-full aspect-[16/10] overflow-hidden rounded bg-primary border border-surface-container-high">
-                      <img
-                        alt="Data Lakehouse Query Optimization at Petabyte Scale architecture topology"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        src="/images/lakehouse-platform.svg"
-                      />
-                      <div className="absolute top-2 left-2 px-2 py-0.5 bg-primary/90 text-on-primary font-mono text-[10px] rounded uppercase tracking-wider backdrop-blur border border-white/20">
-                        14.6 PB PRODUCTION
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-1 px-1">
-                      <div className="flex items-center justify-between">
-                        <span className="font-label-sm text-label-sm text-outline uppercase font-mono tracking-wider">
-                          BLUEPRINT // 03
-                        </span>
-                        <span className="font-mono text-label-sm text-secondary font-bold">
-                          1.18s Query Time
-                        </span>
-                      </div>
-                      <h3 className="font-headline-sm text-headline-sm text-on-surface">
-                        OmniLake: Petabyte Parquet Topology
-                      </h3>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant">
-                        High-cardinality metadata compaction and zero-copy columnar execution over
-                        2.1 billion files, yielding a 94.1% partition pruning rate and 74% compute
-                        reduction.
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 px-1 font-mono text-[10px]">
-                      <span className="px-2 py-0.5 bg-surface-container text-on-surface rounded font-medium">
-                        14.6 PB Lake
-                      </span>
-                      <span className="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed rounded font-medium">
-                        Apache Iceberg
-                      </span>
-                      <span className="px-2 py-0.5 bg-surface-container-high text-on-surface-variant rounded">
-                        94.1% Pruned
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between px-1 pt-2 border-t border-surface-container">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openDossier('blueprint-03');
-                        }}
-                        className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-secondary uppercase tracking-widest font-semibold"
-                        data-cursor="SPECS"
-                      >
-                        Inspect Lakehouse Spec{' '}
-                        <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-                      </button>
-                      <span className="font-mono text-label-sm text-outline">FIG. 4C</span>
-                    </div>
-                  </div>
-                </div>
-
-                  </>
-                )}
-
-                {/* BLUEPRINT 04: PDF RAG CHATBOT */}
-                <div
-                  onClick={() => setIsPdfProjectOpen(true)}
-                  className="pin-item relative group transition-all duration-300 hover:-translate-y-2 hover:rotate-1 cursor-pointer"
-                  data-cursor="DEMO"
-                >
-                  <div className="pushpin-3d pin-violet -top-3 right-8"></div>
-                  <div className="washi-tape -top-2 left-5 w-24 h-5 -rotate-3"></div>
-                  <div className="deckled-card p-space-sm pb-space-md rounded-xl rotate-[0.7deg] flex flex-col gap-space-sm">
-                    <div className="relative w-full aspect-[16/10] overflow-hidden rounded bg-[#1f193a] border border-surface-container-high flex items-center justify-center">
-                      <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_20%,#a78bfa,transparent_30%),radial-gradient(circle_at_80%_75%,#38bdf8,transparent_32%)]"></div>
-                      <div className="relative flex flex-col items-center gap-2 text-center text-white px-5">
-                        <span className="material-symbols-outlined text-[46px] text-violet-200">picture_as_pdf</span>
-                        <span className="font-mono text-[11px] tracking-[0.22em] uppercase">Document Intelligence</span>
-                        <span className="px-2 py-0.5 rounded bg-white/15 border border-white/25 font-mono text-[10px]">RAG CHAT ENABLED</span>
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-1 px-1">
-                      <div className="flex items-center justify-between">
-                        <span className="font-label-sm text-label-sm text-outline uppercase font-mono tracking-wider">BLUEPRINT // 04</span>
-                        <span className="font-mono text-label-sm text-secondary font-bold">CLIENT-SIDE AI</span>
-                      </div>
-                      <h3 className="font-headline-sm text-headline-sm text-on-surface">PDF Text Extraction &amp; Grounded RAG Chatbot</h3>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant">Upload a PDF, extract its content, and ask grounded questions using the interactive document intelligence demo.</p>
-                    </div>
-                    <div className="flex items-center justify-between px-1 pt-2 border-t border-surface-container">
-                      <span className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary uppercase tracking-widest font-semibold">Open interactive demo <span className="material-symbols-outlined text-[14px]">arrow_forward</span></span>
-                      <span className="font-mono text-label-sm text-outline">FIG. 4D</span>
-                    </div>
-                  </div>
-                </div>
+                </article>
 
                 {uploadedProjects.map((project, index) => (
                   <article
@@ -1977,7 +1736,12 @@ export default function App() {
         onClose={() => setSelectedDossier(null)}
         onOpenDispatch={(subj) => openDispatchModal(subj)}
         onLaunchDemo={(item) => {
-          if (isProjectPrototypeId(item.id)) openProjectPrototype(item.id);
+          if (item.id === 'idp-platform') {
+            setSelectedDossier(null);
+            setIsPdfProjectOpen(true);
+          } else if (isProjectPrototypeId(item.id)) {
+            openProjectPrototype(item.id);
+          }
         }}
       />
 

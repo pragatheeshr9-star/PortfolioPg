@@ -17,6 +17,31 @@ export interface DossierItem {
 }
 
 export const DOSSIER_ITEMS: Record<string, DossierItem> = {
+  'idp-platform': {
+    id: 'idp-platform',
+    section: 'SECTION 03 // PROJECT 01',
+    code: 'IDP PLATFORM // HIGHEST PRIORITY',
+    title: 'Intelligent Document Processing Platform',
+    subtitle: 'AI-powered extraction, validation and review',
+    stamp: 'HIGHEST PRIORITY // PROJECT 01',
+    pinColor: 'pin-violet',
+    summary:
+      'End-to-end Intelligent Document Processing Platform solving manual document processing with AI-powered extraction, validation, and human-in-the-loop review.',
+    metrics: [
+      { label: 'ACCURACY', value: 'FIELD-LEVEL VALIDATED' },
+      { label: 'PROCESSING TIME', value: 'SUB-MINUTE PIPELINE' },
+      { label: 'COST PER DOCUMENT', value: 'TRACKED PER RUN' },
+      { label: 'EXCEPTION RATE', value: 'HITL TRIAGE QUEUE' },
+    ],
+    architectureNotes: [
+      'Problem: Manual document processing creates bottlenecks, transcription errors, and high operational overhead.',
+      'Product: AI-powered extraction, automated schema validation, and exception-first human review.',
+      'Technical depth: OCR ingestion, LLM semantic understanding, strict structured outputs, and human-in-the-loop (HITL) review workflows.',
+      'Product metrics: Measured on extraction accuracy, processing time, cost per document, and exception rate.',
+    ],
+    techStack: ['OCR', 'LLMs', 'Structured Outputs', 'Human-in-the-Loop', 'Validation'],
+    coordinates: 'PROJECT 01 // HIGHEST PRIORITY',
+  },
   groundtruth: {
     id: 'groundtruth',
     section: 'SECTION 03 // PROJECT 00',
